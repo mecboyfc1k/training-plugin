@@ -2,24 +2,5 @@
   "id": "training",
   "name": "Training",
   "version": "1.0.0",
-  "operations": [
-    "training.confirm",
-    "training.sum"
-  ],
-  "ui": {
-    "type": "button",
-    "props": {
-      "title": "Somar 10 + 20",
-      "action": {
-        "type": "request",
-        "payload": {
-          "operation": "training.sum",
-          "payload": {
-            "a": 10,
-            "b": 20
-          }
-        }
-      }
-    }
-  }
+  "bundle": "plugin.bundle.html"
 }
