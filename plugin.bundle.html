@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Training Plugin</title>
+  </head>
+
+  <body>
+    <script>
+      function handlePluginRequest(event) {
+        console.log(
+          "Plugin training recebeu uma mensagem."
+        );
+
+        const request =
+          JSON.parse(event.data);
+
+        console.log(
+          "Request recebido:",
+          request
+        );
+
+        let result;
+
+        if (
+          request.operation === "hello"
+        ) {
+          result = {
+            message:
+              "Olá, " +
+              request.payload.name +
+              "!"
+          };
+        }
+
+        if (
+          request.operation === "getUI"
+        ) {
+          result = {
+            type: "card",
+            props: {
+              title:
+                "Treino de hoje"
+            },
+            children: [
+              {
+                type: "text",
+                props: {
+                  text:
+                    "Seu treino está pronto para começar."
+                }
+              },
+              {
+                type: "button",
+                props: {
+                  title:
+                    "Começar treino",
+                  action: {
+                    type:
+                      "plugin.request",
+                    payload: {
+                      pluginId:
+                        "training",
+                      operation:
+                        "start",
+                      payload: {}
+                    }
+                  }
+                }
+              }
+            ]
+          };
+        }
+
+        if (
+          request.operation === "start"
+        ) {
+          result = {
+            message:
+              "Treino iniciado!"
+          };
+        }
+
+        window.ReactNativeWebView.postMessage(
+          JSON.stringify({
+            id:
+              request.id,
+            result
+          })
+        );
+      }
+
+      window.addEventListener(
+        "message",
+        handlePluginRequest
+      );
+
+      document.addEventListener(
+        "message",
+        handlePluginRequest
+      );
+    </script>
+  </body>
+</html>
